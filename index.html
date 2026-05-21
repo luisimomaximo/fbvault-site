@@ -3,422 +3,809 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="FBVault is a modern Fingerboard Vault app for tracking setups, archiving collections, and measuring decks." />
   <title>FBVault — Fingerboard Vault</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <style>
+    :root {
+      --bg: #080a0f;
+      --bg-soft: #0f131c;
+      --card: rgba(255, 255, 255, 0.055);
+      --card-strong: rgba(255, 255, 255, 0.09);
+      --text: #f5f7fb;
+      --muted: #a1a8b8;
+      --subtle: #6f7787;
+      --line: rgba(255, 255, 255, 0.09);
+      --accent: #79ff91;
+      --accent-soft: rgba(121, 255, 145, 0.13);
+      --radius-lg: 28px;
+      --radius-md: 18px;
+      --shadow: 0 30px 90px rgba(0, 0, 0, 0.45);
+    }
+
     * {
+      box-sizing: border-box;
       margin: 0;
       padding: 0;
-      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
     }
 
     body {
-      font-family: 'Inter', sans-serif;
-      background: #0f1115;
-      color: #f5f5f5;
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(121, 255, 145, 0.18), transparent 34rem),
+        radial-gradient(circle at 80% 20%, rgba(90, 130, 255, 0.13), transparent 28rem),
+        var(--bg);
+      color: var(--text);
       line-height: 1.6;
       overflow-x: hidden;
     }
 
     a {
-      text-decoration: none;
       color: inherit;
+      text-decoration: none;
     }
 
     .container {
-      width: 100%;
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 0 24px;
+      width: min(1160px, calc(100% - 40px));
+      margin-inline: auto;
     }
 
-    header {
+    .site-header {
       position: sticky;
       top: 0;
-      z-index: 100;
-      backdrop-filter: blur(10px);
-      background: rgba(15, 17, 21, 0.75);
-      border-bottom: 1px solid rgba(255,255,255,0.05);
+      z-index: 50;
+      background: rgba(8, 10, 15, 0.76);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(18px);
     }
 
     .nav {
+      height: 74px;
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      padding: 18px 0;
+      justify-content: space-between;
+      gap: 24px;
     }
 
-    .logo {
-      font-size: 1.2rem;
-      font-weight: 700;
-      letter-spacing: -0.03em;
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      font-size: 1.15rem;
     }
 
-    .logo span {
-      color: #7CFF8A;
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 13px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(145deg, rgba(121, 255, 145, 0.95), rgba(121, 255, 145, 0.35));
+      color: #061009;
+      box-shadow: 0 0 40px rgba(121, 255, 145, 0.18);
+      font-size: 0.85rem;
+      letter-spacing: -0.08em;
     }
 
     .nav-links {
       display: flex;
-      gap: 28px;
       align-items: center;
-    }
-
-    .nav-links a {
-      color: #c9c9c9;
-      transition: 0.2s ease;
-      font-size: 0.95rem;
+      gap: 24px;
+      color: var(--muted);
+      font-size: 0.92rem;
+      font-weight: 500;
     }
 
     .nav-links a:hover {
-      color: white;
+      color: var(--text);
+    }
+
+    .nav-cta {
+      padding: 10px 14px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.04);
     }
 
     .hero {
-      padding: 120px 0 100px;
       position: relative;
+      padding: 92px 0 80px;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: linear-gradient(to bottom, black, transparent 80%);
+      pointer-events: none;
     }
 
     .hero-grid {
+      position: relative;
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 60px;
+      grid-template-columns: minmax(0, 1.05fr) minmax(320px, 0.95fr);
       align-items: center;
+      gap: 62px;
     }
 
-    .hero-text h1 {
-      font-size: 4.5rem;
-      line-height: 0.95;
-      letter-spacing: -0.06em;
-      margin-bottom: 24px;
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid rgba(121, 255, 145, 0.2);
+      border-radius: 999px;
+      padding: 8px 12px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 22px;
     }
 
-    .hero-text p {
-      color: #a0a0a0;
-      font-size: 1.15rem;
-      max-width: 520px;
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 18px rgba(121, 255, 145, 0.9);
+    }
+
+    h1 {
+      max-width: 760px;
+      font-size: clamp(3.2rem, 7vw, 6.9rem);
+      line-height: 0.88;
+      letter-spacing: -0.085em;
+      margin-bottom: 28px;
+    }
+
+    .hero-copy {
+      max-width: 640px;
+      color: var(--muted);
+      font-size: clamp(1rem, 1.4vw, 1.18rem);
+      margin-bottom: 34px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      align-items: center;
       margin-bottom: 36px;
     }
 
-    .hero-buttons {
-      display: flex;
-      gap: 16px;
-      flex-wrap: wrap;
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0 18px;
+      border-radius: 14px;
+      font-weight: 750;
+      transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
     }
 
-    .btn-primary {
-      background: #7CFF8A;
-      color: black;
-      padding: 14px 22px;
-      border-radius: 12px;
-      font-weight: 600;
-      transition: 0.2s ease;
-    }
-
-    .btn-primary:hover {
+    .button:hover {
       transform: translateY(-2px);
-      opacity: 0.95;
     }
 
-    .btn-secondary {
-      border: 1px solid rgba(255,255,255,0.12);
-      padding: 14px 22px;
-      border-radius: 12px;
-      color: #d0d0d0;
-      transition: 0.2s ease;
+    .button-primary {
+      background: var(--accent);
+      color: #061009;
+      box-shadow: 0 16px 40px rgba(121, 255, 145, 0.16);
     }
 
-    .btn-secondary:hover {
-      background: rgba(255,255,255,0.05);
+    .button-secondary {
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid var(--line);
+      color: var(--text);
     }
 
-    .phone-mockup {
-      background: linear-gradient(180deg, #1a1d24, #12141a);
-      border: 1px solid rgba(255,255,255,0.08);
+    .mini-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      max-width: 620px;
+    }
+
+    .mini-stat {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.035);
+      padding: 15px;
+    }
+
+    .mini-stat strong {
+      display: block;
+      font-size: 1.05rem;
+      letter-spacing: -0.04em;
+    }
+
+    .mini-stat span {
+      color: var(--subtle);
+      font-size: 0.84rem;
+    }
+
+    .phone-wrap {
+      position: relative;
+      display: flex;
+      justify-content: center;
+    }
+
+    .phone-wrap::before {
+      content: "";
+      position: absolute;
+      width: 310px;
+      height: 310px;
+      border-radius: 999px;
+      background: rgba(121, 255, 145, 0.13);
+      filter: blur(44px);
+      top: 14%;
+    }
+
+    .phone {
+      position: relative;
+      width: min(350px, 100%);
+      border-radius: 42px;
+      padding: 12px;
+      background: linear-gradient(145deg, #202637, #0b0e14 50%, #242b3c);
+      border: 1px solid rgba(255,255,255,0.14);
+      box-shadow: var(--shadow);
+      transform: rotate(2.5deg);
+    }
+
+    .screen {
+      min-height: 660px;
       border-radius: 32px;
-      padding: 20px;
-      max-width: 340px;
-      margin: 0 auto;
-      box-shadow: 0 30px 80px rgba(0,0,0,0.45);
-    }
-
-    .phone-screen {
-      background: #0d0f13;
-      border-radius: 24px;
+      background:
+        radial-gradient(circle at top, rgba(121,255,145,0.15), transparent 16rem),
+        #090c12;
+      border: 1px solid rgba(255,255,255,0.06);
       overflow: hidden;
       padding: 22px;
-      min-height: 640px;
     }
 
-    .app-title {
+    .screen-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
       margin-bottom: 24px;
     }
 
-    .app-title h3 {
-      font-size: 1.1rem;
-    }
-
-    .tag {
-      background: rgba(124,255,138,0.12);
-      color: #7CFF8A;
-      padding: 6px 10px;
-      border-radius: 999px;
+    .screen-title small {
+      color: var(--subtle);
+      display: block;
       font-size: 0.75rem;
+      margin-bottom: 2px;
     }
 
-    .setup-card {
-      background: #151922;
-      border: 1px solid rgba(255,255,255,0.05);
-      border-radius: 18px;
-      padding: 18px;
-      margin-bottom: 16px;
-    }
-
-    .setup-card h4 {
-      margin-bottom: 8px;
-      font-size: 1rem;
-    }
-
-    .setup-card p {
-      color: #9d9d9d;
-      font-size: 0.9rem;
-    }
-
-    .feature-section {
-      padding: 100px 0;
-    }
-
-    .section-heading {
-      text-align: center;
-      margin-bottom: 60px;
-    }
-
-    .section-heading h2 {
-      font-size: 2.8rem;
-      margin-bottom: 14px;
+    .screen-title strong {
       letter-spacing: -0.04em;
     }
 
+    .pill {
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid rgba(121,255,145,0.18);
+      border-radius: 999px;
+      padding: 6px 9px;
+      font-size: 0.74rem;
+      font-weight: 800;
+    }
+
+    .deck-visual {
+      border-radius: 24px;
+      background: linear-gradient(145deg, rgba(255,255,255,0.08), rgba(255,255,255,0.025));
+      border: 1px solid var(--line);
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+
+    .deck-shape {
+      width: 76px;
+      height: 218px;
+      border-radius: 44px;
+      margin: 0 auto 18px;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0.2), transparent 18%, transparent 82%, rgba(255,255,255,0.12)),
+        linear-gradient(135deg, #222938, #151a25);
+      border: 1px solid rgba(255,255,255,0.13);
+      position: relative;
+      box-shadow: inset 0 0 30px rgba(0,0,0,0.35);
+    }
+
+    .deck-shape::before,
+    .deck-shape::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 40px;
+      height: 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(121,255,145,0.28);
+    }
+
+    .deck-shape::before { top: 34px; }
+    .deck-shape::after { bottom: 34px; }
+
+    .measurement-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .measurement {
+      flex: 1;
+      background: rgba(255,255,255,0.045);
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      padding: 11px;
+    }
+
+    .measurement span {
+      display: block;
+      color: var(--subtle);
+      font-size: 0.72rem;
+    }
+
+    .measurement strong {
+      font-size: 0.96rem;
+    }
+
+    .setup-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .setup-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: rgba(255,255,255,0.045);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 14px;
+    }
+
+    .setup-item strong {
+      font-size: 0.92rem;
+    }
+
+    .setup-item span {
+      display: block;
+      color: var(--subtle);
+      font-size: 0.76rem;
+    }
+
+    .status-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 16px rgba(121,255,145,0.7);
+      flex: 0 0 auto;
+    }
+
+    section {
+      padding: 82px 0;
+    }
+
+    .section-heading {
+      max-width: 760px;
+      margin-bottom: 38px;
+    }
+
+    .section-kicker {
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      font-size: clamp(2.15rem, 4vw, 3.8rem);
+      line-height: 1;
+      letter-spacing: -0.07em;
+      margin-bottom: 16px;
+    }
+
     .section-heading p {
-      color: #9d9d9d;
-      max-width: 700px;
-      margin: 0 auto;
+      color: var(--muted);
+      font-size: 1.04rem;
     }
 
     .feature-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 24px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
     }
 
     .feature-card {
-      background: #151922;
-      border: 1px solid rgba(255,255,255,0.06);
-      border-radius: 24px;
-      padding: 30px;
-      transition: 0.25s ease;
+      min-height: 230px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, var(--card-strong), var(--card));
+      padding: 24px;
+      position: relative;
+      overflow: hidden;
     }
 
-    .feature-card:hover {
-      transform: translateY(-4px);
-      border-color: rgba(124,255,138,0.25);
+    .feature-card::after {
+      content: "";
+      position: absolute;
+      inset: auto 20px 0 20px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(121,255,145,0.4), transparent);
+    }
+
+    .icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 15px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(121,255,145,0.18);
+      display: grid;
+      place-items: center;
+      color: var(--accent);
+      margin-bottom: 20px;
+      font-weight: 900;
     }
 
     .feature-card h3 {
-      margin-bottom: 14px;
-      font-size: 1.2rem;
+      letter-spacing: -0.04em;
+      margin-bottom: 10px;
+      font-size: 1.15rem;
     }
 
     .feature-card p {
-      color: #a0a0a0;
-      font-size: 0.95rem;
+      color: var(--muted);
+      font-size: 0.94rem;
     }
 
-    .footer {
-      padding: 60px 0;
-      border-top: 1px solid rgba(255,255,255,0.05);
-      color: #8d8d8d;
+    .split-panel {
+      border: 1px solid var(--line);
+      border-radius: 34px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.08), rgba(255,255,255,0.035));
+      padding: clamp(26px, 4vw, 52px);
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .roadmap {
+      display: grid;
+      gap: 12px;
+    }
+
+    .roadmap-item {
+      padding: 15px 16px;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background: rgba(0,0,0,0.15);
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      color: var(--muted);
+    }
+
+    .roadmap-item strong {
+      color: var(--text);
+    }
+
+    .waitlist {
       text-align: center;
+      border: 1px solid rgba(121,255,145,0.22);
+      border-radius: 36px;
+      background:
+        radial-gradient(circle at top, rgba(121,255,145,0.15), transparent 25rem),
+        linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.035));
+      padding: clamp(34px, 6vw, 72px);
     }
 
-    @media (max-width: 900px) {
-      .hero-grid {
+    .waitlist p {
+      max-width: 640px;
+      margin: 0 auto 26px;
+      color: var(--muted);
+    }
+
+    .email-form {
+      max-width: 520px;
+      display: flex;
+      gap: 10px;
+      margin: 0 auto;
+      padding: 7px;
+      border-radius: 18px;
+      background: rgba(0,0,0,0.25);
+      border: 1px solid var(--line);
+    }
+
+    .email-form input {
+      min-width: 0;
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      padding: 0 12px;
+      font: inherit;
+      outline: none;
+    }
+
+    .email-form input::placeholder {
+      color: var(--subtle);
+    }
+
+    .email-form button {
+      border: none;
+      cursor: pointer;
+      font: inherit;
+    }
+
+    footer {
+      padding: 34px 0 50px;
+      color: var(--subtle);
+      border-top: 1px solid var(--line);
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+      font-size: 0.92rem;
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid,
+      .split-panel {
         grid-template-columns: 1fr;
       }
 
-      .hero-text {
-        text-align: center;
+      .hero {
+        padding-top: 70px;
       }
 
-      .hero-text p {
-        margin-left: auto;
-        margin-right: auto;
+      .phone {
+        transform: none;
       }
 
-      .hero-buttons {
-        justify-content: center;
-      }
-
-      .hero-text h1 {
-        font-size: 3.5rem;
+      .feature-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
 
-    @media (max-width: 600px) {
-      .hero-text h1 {
-        font-size: 2.8rem;
-      }
-
-      .section-heading h2 {
-        font-size: 2rem;
+    @media (max-width: 680px) {
+      .container {
+        width: min(100% - 28px, 1160px);
       }
 
       .nav-links {
         display: none;
       }
+
+      .mini-stats,
+      .feature-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-actions,
+      .email-form {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .button {
+        width: 100%;
+      }
+
+      .screen {
+        min-height: 600px;
+      }
     }
   </style>
 </head>
 <body>
-
-  <header>
+  <header class="site-header">
     <div class="container nav">
-      <div class="logo">FB<span>Vault</span></div>
+      <a class="brand" href="#top" aria-label="FBVault home">
+        <span class="brand-mark">FBV</span>
+        <span>FBVault</span>
+      </a>
 
-      <div class="nav-links">
+      <nav class="nav-links" aria-label="Primary navigation">
         <a href="#features">Features</a>
-        <a href="#about">About</a>
-        <a href="#download">Download</a>
-      </div>
+        <a href="#roadmap">Roadmap</a>
+        <a href="#waitlist" class="nav-cta">Join Waitlist</a>
+      </nav>
     </div>
   </header>
 
-  <section class="hero">
-    <div class="container hero-grid">
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow"><span class="dot"></span> Fingerboard Vault · Coming Soon</div>
 
-      <div class="hero-text">
-        <h1>Archive Your Setups.</h1>
+          <h1>Your setups deserve a vault.</h1>
 
-        <p>
-          FBVault is the modern utility app for fingerboard collectors.
-          Track your setups, measure decks with AR tools, organize your collection,
-          and keep every build in one place.
-        </p>
+          <p class="hero-copy">
+            FBVault is a modern fingerboarding utility app for tracking setups, archiving collections, logging specs, and measuring decks with photo and AR-assisted tools.
+          </p>
 
-        <div class="hero-buttons">
-          <a href="#download" class="btn-primary">Coming Soon</a>
-          <a href="#features" class="btn-secondary">Explore Features</a>
+          <div class="hero-actions">
+            <a href="#waitlist" class="button button-primary">Join the Waitlist</a>
+            <a href="#features" class="button button-secondary">Explore Features</a>
+          </div>
+
+          <div class="mini-stats" aria-label="App highlights">
+            <div class="mini-stat">
+              <strong>Setups</strong>
+              <span>Active and retired builds</span>
+            </div>
+            <div class="mini-stat">
+              <strong>Specs</strong>
+              <span>Decks, trucks, wheels, notes</span>
+            </div>
+            <div class="mini-stat">
+              <strong>Measure</strong>
+              <span>Photo and AR tools</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="phone-wrap" aria-label="FBVault app preview">
+          <div class="phone">
+            <div class="screen">
+              <div class="screen-top">
+                <div class="screen-title">
+                  <small>Fingerboard Vault</small>
+                  <strong>Collection</strong>
+                </div>
+                <span class="pill">BETA</span>
+              </div>
+
+              <div class="deck-visual">
+                <div class="deck-shape"></div>
+                <div class="measurement-row">
+                  <div class="measurement">
+                    <span>Width</span>
+                    <strong>34.0 mm</strong>
+                  </div>
+                  <div class="measurement">
+                    <span>Length</span>
+                    <strong>98.0 mm</strong>
+                  </div>
+                </div>
+              </div>
+
+              <div class="setup-list">
+                <div class="setup-item">
+                  <div>
+                    <strong>Daily Setup</strong>
+                    <span>34mm · Dynamics · Oak Wheels</span>
+                  </div>
+                  <span class="status-dot"></span>
+                </div>
+                <div class="setup-item">
+                  <div>
+                    <strong>Retired Decks</strong>
+                    <span>Archived collection and notes</span>
+                  </div>
+                  <span class="status-dot"></span>
+                </div>
+                <div class="setup-item">
+                  <div>
+                    <strong>Photo Measure</strong>
+                    <span>Overlay points and reference tools</span>
+                  </div>
+                  <span class="status-dot"></span>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
+    </section>
 
-      <div class="phone-mockup">
-        <div class="phone-screen">
-
-          <div class="app-title">
-            <h3>Fingerboard Vault</h3>
-            <div class="tag">BETA</div>
-          </div>
-
-          <div class="setup-card">
-            <h4>Street Setup</h4>
-            <p>
-              34mm Popsicle • Dynamics • Oak Wheels
-            </p>
-          </div>
-
-          <div class="setup-card">
-            <h4>Retired Collection</h4>
-            <p>
-              Archived setups with photos, notes, and specs.
-            </p>
-          </div>
-
-          <div class="setup-card">
-            <h4>AR Measurement</h4>
-            <p>
-              Measure deck dimensions directly from your phone.
-            </p>
-          </div>
-
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <section class="feature-section" id="features">
-    <div class="container">
-
-      <div class="section-heading">
-        <h2>Built For Modern Fingerboarding</h2>
-        <p>
-          Designed around collectors, setup builders, and enthusiasts who want more than a notes app or photo gallery.
-        </p>
-      </div>
-
-      <div class="feature-grid">
-
-        <div class="feature-card">
-          <h3>Setup Tracking</h3>
+    <section id="features">
+      <div class="container">
+        <div class="section-heading">
+          <div class="section-kicker">Features</div>
+          <h2>Built around collectors, not generic notes.</h2>
           <p>
-            Organize active and retired setups with photos, specs, notes, and component details.
+            FBVault gives fingerboarders one organized place to document setups, compare specs, save retired builds, and keep their collection from becoming scattered across camera rolls and notes apps.
           </p>
         </div>
 
-        <div class="feature-card">
-          <h3>AR Measurement Tools</h3>
-          <p>
-            Use your phone camera to measure decks and setups with precision tools built specifically for fingerboarding.
-          </p>
-        </div>
+        <div class="feature-grid">
+          <article class="feature-card">
+            <div class="icon">01</div>
+            <h3>Setup Tracking</h3>
+            <p>Log complete builds with deck, trucks, wheels, tuning, photos, notes, and status.</p>
+          </article>
 
-        <div class="feature-card">
-          <h3>Collection Archive</h3>
-          <p>
-            Build a permanent digital archive of your collection and favorite setups.
-          </p>
-        </div>
+          <article class="feature-card">
+            <div class="icon">02</div>
+            <h3>Collection Archive</h3>
+            <p>Keep active and retired setups separate while preserving your favorite builds over time.</p>
+          </article>
 
-        <div class="feature-card">
-          <h3>Clean Modern Interface</h3>
-          <p>
-            Minimal dark UI focused on clarity, speed, and premium usability.
-          </p>
-        </div>
+          <article class="feature-card">
+            <div class="icon">03</div>
+            <h3>Photo Measurement</h3>
+            <p>Use overlay points to estimate deck dimensions from images with a clean manual workflow.</p>
+          </article>
 
+          <article class="feature-card">
+            <div class="icon">04</div>
+            <h3>AR Tools</h3>
+            <p>Experiment with AR-assisted measuring for quick checks, deck references, and future calibration tools.</p>
+          </article>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="feature-section" id="about">
-    <div class="container">
+    <section id="roadmap">
+      <div class="container split-panel">
+        <div>
+          <div class="section-kicker">Roadmap</div>
+          <h2>Starting with the vault. Expanding into the toolkit.</h2>
+          <p class="hero-copy">
+            The first version focuses on setup organization and measurement workflows. Future versions can expand into backups, wishlists, setup sharing, and deeper collection tools.
+          </p>
+        </div>
 
-      <div class="section-heading">
-        <h2>What Is FBVault?</h2>
-
-        <p>
-          FBVault — short for Fingerboard Vault — is an upcoming mobile app focused on setup management, collection tracking, and precision measurement tools for the fingerboard community.
-        </p>
+        <div class="roadmap">
+          <div class="roadmap-item"><strong>Setup Vault</strong><span>In progress</span></div>
+          <div class="roadmap-item"><strong>Photo Measurement</strong><span>In progress</span></div>
+          <div class="roadmap-item"><strong>AR Measurement</strong><span>Experimental</span></div>
+          <div class="roadmap-item"><strong>Backup / Export</strong><span>Planned</span></div>
+          <div class="roadmap-item"><strong>Setup Sharing</strong><span>Future</span></div>
+        </div>
       </div>
+    </section>
 
-    </div>
-  </section>
+    <section id="waitlist">
+      <div class="container">
+        <div class="waitlist">
+          <div class="section-kicker">Coming Soon</div>
+          <h2>Get notified when FBVault opens up.</h2>
+          <p>
+            The waitlist form below is a visual placeholder for now. Once you are ready, this can be connected to Formspree, Buttondown, Mailchimp, Google Forms, or a custom backend.
+          </p>
 
-  <footer class="footer" id="download">
-    <div class="container">
-      <p>
-        FBVault — Fingerboard Vault<br>
-        Coming Soon for Android & iOS
-      </p>
+          <form class="email-form" action="#" method="post">
+            <input type="email" placeholder="you@example.com" aria-label="Email address" />
+            <button class="button button-primary" type="submit">Notify Me</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© 2026 FBVault · Fingerboard Vault</span>
+      <span>Track. Measure. Archive.</span>
     </div>
   </footer>
-
 </body>
 </html>
